@@ -85,6 +85,9 @@ function doPost(e) {
 // "Produtos novos"), para o app de contagem incluir na lista.
 // Sem parâmetro, só confirma que o endereço funciona.
 function doGet(e) {
+  if (e && e.parameter && e.parameter.acao === 'nao-trabalha') {
+    return responder({ ok: true, produtos: produtosNaoTrabalha_(SpreadsheetApp.getActiveSpreadsheet(), String(e.parameter.loja || '')) });
+  }
   if (e && e.parameter && e.parameter.acao === 'custos-pendentes') {
     return responder({ ok: true, produtos: produtosSemCusto_(SpreadsheetApp.getActiveSpreadsheet()) });
   }
@@ -96,6 +99,22 @@ function doGet(e) {
     return responder({ ok: true, produtos: produtos });
   }
   return responder({ ok: true, app: 'Contagem Fast Shake' });
+}
+
+// Produtos marcados como "Não trabalha" na contagem mais recente da loja:
+// o app de contagem esconde esses produtos nas próximas contagens dela.
+function produtosNaoTrabalha_(ss, loja) {
+  const aba = ss.getSheetByName(ABA_CONTAGENS);
+  if (!loja || !aba || aba.getLastRow() < 2) return [];
+  const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 12).getValues().filter(function (r) { return String(r[1]) === loja; });
+  let ultima = null;
+  linhas.forEach(function (r) {
+    const quando = r[0] instanceof Date ? r[0].getTime() : 0;
+    if (!ultima || quando > ultima.quando) ultima = { quando: quando, id: String(r[11]) };
+  });
+  if (!ultima) return [];
+  return linhas.filter(function (r) { return String(r[11]) === ultima.id && String(r[5]) === 'Não trabalha'; })
+    .map(function (r) { const k = chaveAtual_(r[3], r[4]).split('|'); return { categoria: k[0], produto: k[1] }; });
 }
 
 // ---------- Formulário de custos (custos.html) ----------

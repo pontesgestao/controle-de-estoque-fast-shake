@@ -250,3 +250,34 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Pesquisa de produto ---------- */
+.busca-contagem { position: relative; padding: 10px 16px 0; background: var(--fundo); }
+.busca-contagem input {
+  width: 100%; height: 44px; border: 2px solid var(--borda); border-radius: 12px; background: #fff;
+  padding: 0 14px; font-size: 16px; outline: none;
+}
+.busca-contagem input:focus { border-color: var(--laranja); }
+.resultados {
+  position: absolute; left: 16px; right: 16px; top: 58px; z-index: 15; list-style: none; margin: 0; padding: 6px;
+  background: #fff; border: 2px solid var(--borda); border-radius: 12px; box-shadow: var(--sombra); max-height: 50vh; overflow-y: auto;
+}
+.resultados button {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+  border: 0; background: none; padding: 10px; border-radius: 8px;
+}
+.resultados button:active, .resultados button:hover { background: var(--fundo); }
+.resultados strong { display: block; }
+.resultados small { color: var(--texto-suave); font-size: .8rem; }
+.resultados .status { font-size: .78rem; font-weight: 800; color: var(--laranja-escuro); white-space: nowrap; }
+.resultados .status.ok { color: var(--verde); }
+.resultados .nenhum { padding: 10px; color: var(--texto-suave); }
+.item.destaque { border-color: var(--laranja) !important; box-shadow: 0 0 0 4px var(--laranja-claro); }
+
+/* ---------- Pendências na revisão ---------- */
+.alerta-pendente { border: 2px solid var(--laranja); background: #FFF1E8; }
+.alerta-pendente p { margin: 0 0 10px; }
+.links-pendentes { display: flex; flex-wrap: wrap; gap: 8px; }
+.links-pendentes .btn { min-height: 40px; font-size: .9rem; }
+.revisao-cat dd.pendente { color: var(--laranja-escuro); font-weight: 800; }
+

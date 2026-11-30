@@ -31,6 +31,17 @@
   let categorias = montarCategorias(produtosNovos);
   let totalItens = categorias.reduce((s, c) => s + c.itens.length, 0);
 
+  // Produtos marcados como "Não trabalha" na última contagem da loja (planilha).
+  // Devolve null quando não consegue consultar.
+  function buscarNaoTrabalha(loja) {
+    const url = (window.CONFIG.URL_PLANILHA || '').trim();
+    if (!url) return Promise.resolve(null);
+    return fetch(url + (url.includes('?') ? '&' : '?') + 'acao=nao-trabalha&loja=' + encodeURIComponent(loja))
+      .then((r) => r.json())
+      .then((json) => (json && Array.isArray(json.produtos) ? json.produtos : null))
+      .catch(() => null);
+  }
+
   // Busca a lista atualizada de produtos novos. Ela vale a partir da próxima
   // contagem iniciada, para não mudar uma contagem em andamento.
   function buscarProdutosNovos() {
@@ -123,10 +134,15 @@
   }
 
   function categoriaCompleta(ci) { return pulada(ci) || categorias[ci].itens.every((it) => itemCompleto(it.id)); }
-  function liberada(ci) {
-    for (let i = 0; i < ci; i++) if (!categoriaCompleta(i)) return false;
-    return true;
+  // Todas as categorias ficam abertas: o gerente conta na ordem que quiser.
+  // Só o envio exige tudo preenchido.
+  function categoriasPendentes() {
+    return categorias.map((c, ci) => ({ ci, nome: c.nome, falta: pulada(ci) ? 0 : c.itens.filter((it) => !itemCompleto(it.id)).length }))
+      .filter((x) => x.falta > 0);
   }
+  // Produtos que a loja não trabalha ficam fora da tela (seguem no envio como "Não trabalha").
+  function oculto(id) { return !!(estado.ocultos && estado.ocultos.includes(id)); }
+  const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // Categoria marcada como não contada conta como concluída no progresso.
   function contarPreenchidos() {
     let n = 0;
@@ -215,13 +231,24 @@
       const botao = e.target.querySelector('button[type=submit]');
       botao.disabled = true;
       botao.innerHTML = '<span class="carregando"></span> Preparando a contagem…';
-      await Promise.race([buscarProdutosNovos(), new Promise((ok) => setTimeout(ok, 5000))]);
-      // Já deixa marcados os produtos que esta loja informou não trabalhar.
+      const espera = (ms) => new Promise((ok) => setTimeout(() => ok(null), ms));
+      const [, naoTrabalha] = await Promise.all([
+        Promise.race([buscarProdutosNovos(), espera(5000)]),
+        Promise.race([buscarNaoTrabalha(unidade), espera(5000)]),
+      ]);
       categorias = montarCategorias(produtosNovos);
       totalItens = categorias.reduce((s, c) => s + c.itens.length, 0);
+      // Produtos que a loja marcou como "não trabalho" na última contagem dela
+      // (pela planilha; sem internet, pelo que ficou guardado neste celular)
+      // somem desta contagem e seguem no envio como "Não trabalha".
+      const existentes = new Set();
+      categorias.forEach((c) => c.itens.forEach((it) => existentes.add(it.id)));
+      const ocultos = (naoTrabalha
+        ? naoTrabalha.map((p) => p.categoria + '|' + p.produto)
+        : Object.keys((carregar(CHAVE_NAO_TRABALHA) || {})[unidade] || {})).filter((id) => existentes.has(id));
       const valores = {};
-      Object.keys((carregar(CHAVE_NAO_TRABALHA) || {})[unidade] || {}).forEach((id) => { valores[id] = { modo: 'nt' }; });
-      estado = { id: gerarId(), unidade, responsavel, iniciadoEm: new Date().toISOString(), valores, puladas: {}, passo: 0, observacoes: '' };
+      ocultos.forEach((id) => { valores[id] = { modo: 'nt' }; });
+      estado = { id: gerarId(), unidade, responsavel, iniciadoEm: new Date().toISOString(), valores, ocultos, puladas: {}, passo: 0, observacoes: '' };
       salvar();
       telaContagem(0);
     };
@@ -234,13 +261,11 @@
       if (ci === passoAtual) classe += ' atual';
       else if (pulada(ci)) classe += ' pulada';
       else if (categoriaCompleta(ci)) classe += ' feita';
-      else if (!liberada(ci)) classe += ' bloqueada';
       const marca = ci === passoAtual ? ci + 1 : (pulada(ci) ? '–' : (categoriaCompleta(ci) ? '✓' : ci + 1));
-      return `<button class="${classe}" data-passo="${ci}" ${liberada(ci) ? '' : 'aria-disabled="true"'}>
+      return `<button class="${classe}" data-passo="${ci}">
                 <span class="num">${marca}</span>${esc(c.nome)}</button>`;
     }).join('');
-    const revisaoLiberada = liberada(categorias.length);
-    const revisao = `<button class="etapa ${passoAtual === 'revisao' ? 'atual' : ''} ${revisaoLiberada ? '' : 'bloqueada'}" data-passo="revisao">
+    const revisao = `<button class="etapa ${passoAtual === 'revisao' ? 'atual' : ''}" data-passo="revisao">
                        <span class="num">★</span>Revisar e enviar</button>`;
     const p = porcentagem();
     return `
@@ -252,20 +277,48 @@
         <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" id="barra"><div style="width:${p}%"></div></div>
         <div class="topo-sub"><span id="itens-feitos">${contarPreenchidos()} de ${totalItens} itens</span><span>${esc(estado.responsavel)}</span></div>
       </header>
-      <nav class="etapas" aria-label="Categorias">${etapas}${revisao}</nav>`;
+      <nav class="etapas" aria-label="Categorias">${etapas}${revisao}</nav>
+      <div class="busca-contagem">
+        <input type="search" id="busca-produto" placeholder="🔍 Pesquisar produto…" autocomplete="off" aria-label="Pesquisar produto">
+        <ul class="resultados" id="resultados" hidden></ul>
+      </div>`;
   }
 
   function ligarEtapas() {
     app.querySelectorAll('.etapa').forEach((b) => {
       b.onclick = () => {
         const alvo = b.dataset.passo;
-        if (alvo === 'revisao') { if (liberada(categorias.length)) telaRevisao(); return; }
-        const ci = Number(alvo);
-        if (liberada(ci)) telaContagem(ci);
+        if (alvo === 'revisao') { telaRevisao(); return; }
+        telaContagem(Number(alvo));
       };
     });
+    ligarBusca();
     const atual = app.querySelector('.etapa.atual');
     if (atual) atual.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  // Pesquisa em todas as categorias; tocar no resultado leva até o produto.
+  function ligarBusca() {
+    const campo = document.getElementById('busca-produto');
+    const lista = document.getElementById('resultados');
+    if (!campo) return;
+    campo.oninput = () => {
+      const q = semAcento(campo.value.trim());
+      if (q.length < 2) { lista.hidden = true; return; }
+      const achados = [];
+      categorias.forEach((c, ci) => c.itens.forEach((it) => {
+        if (!oculto(it.id) && semAcento(it.nome + ' ' + c.nome).includes(q)) achados.push({ ci, it, cat: c.nome });
+      }));
+      lista.innerHTML = achados.slice(0, 30).map((a) => `<li><button data-ci="${a.ci}" data-id="${esc(a.it.id)}">
+          <span><strong>${esc(a.it.nome)}</strong><small>${esc(a.cat)}</small></span>
+          <span class="status ${itemCompleto(a.it.id) ? 'ok' : ''}">${pulada(a.ci) ? 'não contada' : itemCompleto(a.it.id) ? '✓' : 'falta'}</span>
+        </button></li>`).join('') || '<li class="nenhum">Nenhum produto encontrado</li>';
+      lista.hidden = false;
+    };
+    lista.onclick = (e) => {
+      const b = e.target.closest('button[data-ci]');
+      if (b) telaContagem(Number(b.dataset.ci), b.dataset.id);
+    };
   }
 
   function atualizarProgresso() {
@@ -335,13 +388,14 @@
       </li>`;
   }
 
-  function telaContagem(ci) {
-    if (!liberada(ci)) ci = 0;
+  function telaContagem(ci, focoId) {
     estado.passo = ci;
     salvar();
     const cat = categorias[ci];
     const ultima = ci === categorias.length - 1;
     const naoContada = pulada(ci);
+    const qtdOcultos = cat.itens.filter((it) => oculto(it.id)).length;
+    const mostrarOcultos = !!(estado.mostrarOcultos && estado.mostrarOcultos[cat.nome]);
 
     app.innerHTML = `
       ${htmlTopo(ci)}
@@ -360,7 +414,9 @@
             <span><strong>Não contei esta categoria hoje</strong><small>Toque aqui para pular para a próxima</small></span>
           </button>
           <p class="dica">Para cada item, escolha <strong>como contou</strong>. Se contou em caixa, fardo ou pacote, informe quantas unidades vêm em cada um.</p>
-          <ul class="itens">${cat.itens.map(htmlItem).join('')}</ul>`}
+          <ul class="itens">${cat.itens.filter((it) => !oculto(it.id) || mostrarOcultos).map(htmlItem).join('') ||
+            '<li class="dica">Todos os produtos desta categoria estão marcados como "não trabalho com este produto".</li>'}</ul>
+          ${qtdOcultos ? `<button class="btn btn-texto" id="ver-ocultos">${mostrarOcultos ? 'Esconder' : 'Mostrar'} ${qtdOcultos} produto(s) que a loja não trabalha</button>` : ''}`}
       </section>
       <footer class="rodape">
         <div class="rodape-interno">
@@ -375,24 +431,26 @@
     const btnAvancar = document.getElementById('avancar');
     const irParaProxima = () => (ultima ? telaRevisao() : telaContagem(ci + 1));
     document.getElementById('voltar').onclick = () => (ci === 0 ? telaInicio() : telaContagem(ci - 1));
-    btnAvancar.onclick = () => { if (categoriaCompleta(ci)) irParaProxima(); };
+    btnAvancar.onclick = irParaProxima;
+    const verOcultos = document.getElementById('ver-ocultos');
+    if (verOcultos) verOcultos.onclick = () => {
+      estado.mostrarOcultos = { ...(estado.mostrarOcultos || {}), [cat.nome]: !mostrarOcultos };
+      salvar();
+      telaContagem(ci);
+    };
 
     function atualizarCategoria() {
       const feitos = cat.itens.filter((it) => itemCompleto(it.id)).length;
       const falta = naoContada ? 0 : cat.itens.length - feitos;
       document.getElementById('contador-cat').textContent = naoContada ? 'Não contada' : `${feitos}/${cat.itens.length}`;
-      btnAvancar.disabled = falta > 0;
       document.getElementById('falta').textContent = falta > 0
-        ? `Falta${falta > 1 ? 'm' : ''} ${falta} ${falta > 1 ? 'itens' : 'item'} para liberar a próxima etapa`
+        ? `Falta${falta > 1 ? 'm' : ''} ${falta} ${falta > 1 ? 'itens' : 'item'} nesta categoria. Pode seguir e voltar depois.`
         : (naoContada ? 'Categoria não contada hoje' : 'Categoria completa!');
       atualizarProgresso();
       // Atualiza as bolinhas das etapas sem redesenhar a tela.
       app.querySelectorAll('.etapa').forEach((b) => {
         const alvo = b.dataset.passo;
         const idx = alvo === 'revisao' ? categorias.length : Number(alvo);
-        const ok = liberada(idx);
-        b.classList.toggle('bloqueada', !ok && idx !== ci);
-        if (ok) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
         if (alvo !== 'revisao' && idx !== ci) {
           b.classList.toggle('feita', categoriaCompleta(idx) && !pulada(idx));
           b.classList.toggle('pulada', pulada(idx));
@@ -517,7 +575,14 @@
 
     lista.querySelectorAll('.item').forEach(atualizarItem);
     atualizarCategoria();
-    window.scrollTo(0, 0);
+    const foco = focoId && lista.querySelector(`.item[data-id="${CSS.escape(focoId)}"]`);
+    if (foco) {
+      foco.scrollIntoView({ block: 'center' });
+      foco.classList.add('destaque');
+      setTimeout(() => foco.classList.remove('destaque'), 2500);
+    } else {
+      window.scrollTo(0, 0);
+    }
   }
 
   // ---------- Revisão e envio ----------
@@ -558,9 +623,10 @@
   }
 
   function telaRevisao() {
-    if (!liberada(categorias.length)) return telaContagem(estado.passo || 0);
     estado.passo = categorias.length - 1;
     salvar();
+    const pendentes = categoriasPendentes();
+    const totalFalta = pendentes.reduce((s, x) => s + x.falta, 0);
 
     const blocos = categorias.map((c, ci) => `
       <article class="cartao revisao-cat ${pulada(ci) ? 'nao-contada' : ''}">
@@ -569,8 +635,9 @@
           <button class="btn btn-texto" data-editar="${ci}">Corrigir</button>
         </header>
         ${pulada(ci) ? '<p class="selo-pulada">Não contada hoje</p>' : `
-        <dl>${c.itens.map((it) => {
+        <dl>${c.itens.filter((it) => !oculto(it.id)).map((it) => {
           const v = valor(it.id);
+          if (!itemCompleto(it.id)) return `<dt>${esc(it.nome)}</dt><dd class="pendente">falta contar</dd>`;
           const total = totalUnidades(v);
           return `<dt>${esc(it.nome)}${v.modo === 'cx' ? `<small>${esc(descrever(it, v).split(' = ')[0])}</small>` : ''}</dt>
                   <dd class="${total === 0 ? 'zero' : ''}${v.modo === 'nt' ? 'nt' : ''}">${
@@ -582,6 +649,11 @@
       ${htmlTopo('revisao')}
       <section class="conteudo">
         <div class="cabecalho-categoria"><h2>Revisar e enviar</h2></div>
+        ${pendentes.length ? `
+        <div class="cartao alerta-pendente">
+          <p><strong>Faltam ${totalFalta} ${totalFalta === 1 ? 'item' : 'itens'} para poder enviar.</strong> Toque na categoria para completar:</p>
+          <div class="links-pendentes">${pendentes.map((x) => `<button class="btn btn-secundario" data-editar="${x.ci}">${esc(x.nome)} (${x.falta})</button>`).join('')}</div>
+        </div>` : ''}
         <p class="dica">Confira os totais <strong>em unidades</strong>. Itens zerados aparecem em vermelho. Toque em <strong>Corrigir</strong> para ajustar.</p>
         ${blocos}
         <div class="cartao">
@@ -594,8 +666,8 @@
       <footer class="rodape">
         <div class="rodape-interno">
           <button class="btn btn-secundario" id="voltar">← Voltar</button>
-          <button class="btn btn-azul" id="enviar">Enviar contagem</button>
-          <p class="falta" id="status-envio">Depois de enviada, a contagem não pode ser alterada.</p>
+          <button class="btn btn-azul" id="enviar" ${pendentes.length ? 'disabled' : ''}>Enviar contagem</button>
+          <p class="falta" id="status-envio">${pendentes.length ? `Complete os ${totalFalta} itens que faltam para enviar.` : 'Depois de enviada, a contagem não pode ser alterada.'}</p>
         </div>
       </footer>`;
 
@@ -616,6 +688,7 @@
       status.innerHTML = '<span class="aviso-erro">A planilha ainda não foi configurada. Avise o responsável.</span>';
       return;
     }
+    if (categoriasPendentes().length) { telaRevisao(); return; }
     if (!confirm('Enviar a contagem agora?')) return;
 
     botao.disabled = true;
