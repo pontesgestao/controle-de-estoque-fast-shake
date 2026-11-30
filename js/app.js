@@ -15,7 +15,9 @@
   // reordenar produtos não embaralha uma contagem que já estava em andamento.
   function montarCategorias(extras) {
     const lista = window.CATEGORIAS.map((cat) => ({ nome: cat.nome, itens: cat.itens.slice() }));
+    const removidos = (window.REMOVIDOS || []).map((k) => k.toLowerCase());
     (extras || []).forEach((p) => {
+      if (removidos.includes((p.categoria + ' | ' + p.produto).toLowerCase())) return;
       let cat = lista.find((c) => c.nome.toLowerCase() === p.categoria.toLowerCase());
       if (!cat) { cat = { nome: p.categoria, itens: [] }; lista.push(cat); }
       if (!cat.itens.some((it) => it.nome.toLowerCase() === p.produto.toLowerCase())) cat.itens.push({ nome: p.produto, medida: 'un' });

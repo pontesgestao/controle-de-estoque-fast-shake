@@ -107,3 +107,23 @@ Na maioria dos casos o PDV tem **um produto genérico** e nós contamos separado
 - **Produtos duplicados:** Halls cereja (386 e 513), Ruffles (391 "RUFLES" e 396 "RUFFLES"), Cookie (455 e 456).
 - **Copo 150 ml (560):** saiu da nossa contagem a pedido do Leonardo. Vale desativar no PDV também.
 - **Itens que não são estoque:** "Outros" (565), "Promo 10 picolés por 18" (440), "Promo 20 picolés por 30" (442). Não incluí na contagem.
+
+---
+
+## 6. Decisões (30/11/2026) — ✅ aplicadas no app
+
+| Pergunta | Decisão | O que mudou |
+| --- | --- | --- |
+| Massa sorvete milk shake / casquinha | Fora da contagem | Nada (já não estavam) |
+| Casquinha e cascão | Incluir como estão | **Casquinha** e **Cascão** em Descartáveis |
+| Tic Tac menta forte × azul | Manter os dois | **Tic Tac menta forte** em Balcão |
+| Cheetos azul / laranja | Não mexer | Nada |
+| Limão × limão galego | São a mesma cobertura | Nada (fica só "Limão") |
+| Acompanhamento açaí / Frutas MP | Desconsiderar | Nada |
+| Sorvetes, picolés e potes | Incluir | 9 categorias novas: Picolés de fruta e ao leite (31), Picolés Skioba especiais (24), Picolés Gebon (30), Picolés Sávio (3), Potes de 250ml (7), Potes de 1 litro (4), 1,5 litro (14), 1,8 litro (8) e 2 litros (17) |
+
+Ajustes pedidos pela Fast Shake nas coberturas:
+- Saíram de Coberturas: Açaí, Açaí com leitinho, Floresta negra e Leite Ninho.
+- **Algodão doce = Blue Ice** e **Chiclete = Tutti-frutti** (o PDV usa um nome, a contagem usa o outro): saíram Algodão doce e Chiclete, em Coberturas e em Coberturas Mini.
+- Cookie Dark supremo saiu de Coberturas; fica só em Balcão.
+
