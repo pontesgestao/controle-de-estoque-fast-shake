@@ -115,40 +115,90 @@
     doc.text(limpar(`${contados.length} itens contados  ·  ${zerados} zerados (em vermelho)` +
       (naoContadas.length ? `  ·  ${naoContadas.length} categoria(s) não contada(s)` : '')), margem, y + 7);
 
+    const faixa = (texto) => [{ content: limpar(texto).toUpperCase(), colSpan: 3,
+      styles: { fillColor: AZUL, textColor: 255, fontStyle: 'bold', fontSize: 10 } }];
+    const comoContou = (i) => (i.forma === 'Caixa/fardo/pacote' ? i.descricao.split(' = ')[0] : i.forma);
+
     // Uma tabela por categoria, com o nome da categoria na faixa azul.
-    const corpo = [];
-    let categoriaAtual = null;
-    dados.itens.forEach((i) => {
-      if (i.categoria !== categoriaAtual) {
-        categoriaAtual = i.categoria;
-        corpo.push([{ content: limpar(i.categoria).toUpperCase(), colSpan: 3,
-          styles: { fillColor: AZUL, textColor: 255, fontStyle: 'bold', fontSize: 10 } }]);
-        if (i.situacao === 'Não contada') {
-          corpo.push([{ content: 'NÃO CONTADA HOJE', colSpan: 3,
-            styles: { halign: 'center', fontStyle: 'bold', textColor: SUAVE, fillColor: [240, 240, 240] } }]);
+    function corpoPorCategoria(itens) {
+      const linhas = [];
+      let categoriaAtual = null;
+      itens.forEach((i) => {
+        if (i.categoria !== categoriaAtual) {
+          categoriaAtual = i.categoria;
+          linhas.push(faixa(i.categoria));
+          if (i.situacao === 'Não contada') {
+            linhas.push([{ content: 'NÃO CONTADA HOJE', colSpan: 3,
+              styles: { halign: 'center', fontStyle: 'bold', textColor: SUAVE, fillColor: [240, 240, 240] } }]);
+          }
         }
+        if (i.situacao === 'Não contada') return;
+        if (i.situacao === 'Não trabalha') {
+          linhas.push([{ content: limpar(i.produto), styles: { textColor: SUAVE } },
+            { content: 'Não trabalha com este produto' }, { content: '-', styles: { textColor: SUAVE } }]);
+          return;
+        }
+        const zerado = i.totalUnidades === 0;
+        linhas.push([limpar(i.produto), { content: limpar(comoContou(i)), zerado },
+          { content: zerado ? '0 un' : `${numero(i.totalUnidades)} un`, zerado }]);
+      });
+      return linhas;
+    }
+
+    // Na ordem em que o PDV lista os produtos (js/ordem-pdv.js), com o total
+    // de cada código já somado, para dar entrada no sistema de cima para baixo.
+    function corpoOrdemPdv(itens) {
+      const porChave = {};
+      itens.forEach((i) => { porChave[(i.categoria + '|' + i.produto).toLowerCase()] = i; });
+      const usados = new Set();
+      const linhas = [];
+      window.ORDEM_PDV.forEach((secao) => {
+        linhas.push(faixa(secao.titulo));
+        secao.itens.forEach((pdv) => {
+          const nomePdv = limpar(`${pdv.codigo} · ${pdv.nome}`);
+          const partes = pdv.produtos.map((k) => porChave[k.toLowerCase()]).filter(Boolean);
+          partes.forEach((i) => usados.add(i));
+          if (!partes.length) {
+            linhas.push([{ content: nomePdv, styles: { textColor: SUAVE } },
+              { content: 'Não é contado no app', styles: { textColor: SUAVE } }, { content: '-', styles: { textColor: SUAVE } }]);
+            return;
+          }
+          if (partes.every((i) => i.situacao === 'Não contada')) {
+            linhas.push([nomePdv, { content: 'Categoria não contada hoje', styles: { textColor: SUAVE } },
+              { content: '-', styles: { textColor: SUAVE } }]);
+            return;
+          }
+          const total = partes.reduce((s, i) => s + (i.situacao === 'Contada' ? (i.totalUnidades || 0) : 0), 0);
+          const detalhe = partes.length === 1
+            ? (partes[0].situacao === 'Não trabalha' ? 'Não trabalha com este produto' : comoContou(partes[0]))
+            : partes.map((i) => `${i.produto}: ${i.situacao === 'Contada' ? numero(i.totalUnidades) + ' un'
+              : i.situacao === 'Não trabalha' ? 'não trabalha' : 'não contada'}`).join('\n');
+          const zerado = total === 0;
+          linhas.push([nomePdv, { content: limpar(detalhe), zerado: zerado && partes.length === 1 },
+            { content: `${numero(total)} un`, zerado }]);
+        });
+      });
+      const resto = itens.filter((i) => !usados.has(i));
+      if (resto.length) {
+        linhas.push([{ content: 'PRODUTOS DA CONTAGEM SEM CÓDIGO NO PDV', colSpan: 3,
+          styles: { fillColor: LARANJA, textColor: 255, fontStyle: 'bold', fontSize: 10 } }]);
+        linhas.push(...corpoPorCategoria(resto));
       }
-      if (i.situacao === 'Não contada') return;
-      if (i.situacao === 'Não trabalha') {
-        corpo.push([{ content: limpar(i.produto), styles: { textColor: SUAVE } },
-          { content: 'Não trabalha com este produto' }, { content: '-', styles: { textColor: SUAVE } }]);
-        return;
-      }
-      const zerado = i.totalUnidades === 0;
-      const como = i.forma === 'Caixa/fardo/pacote' ? i.descricao.split(' = ')[0] : i.forma;
-      corpo.push([limpar(i.produto), { content: limpar(como), zerado },
-        { content: zerado ? '0 un' : `${numero(i.totalUnidades)} un`, zerado }]);
-    });
+      return linhas;
+    }
+
+    const ordemPdv = Array.isArray(window.ORDEM_PDV) && window.ORDEM_PDV.length > 0;
+    const corpo = ordemPdv ? corpoOrdemPdv(dados.itens) : corpoPorCategoria(dados.itens);
 
     doc.autoTable({
       startY: y + 11,
       margin: { left: margem, right: margem, bottom: 16 },
-      head: [['Produto', 'Como contou', 'Total']],
+      head: [ordemPdv ? ['Produto no PDV (código · nome)', 'Na contagem', 'Total'] : ['Produto', 'Como contou', 'Total']],
       body: corpo,
       theme: 'plain',
       styles: { font: 'helvetica', fontSize: 9.5, textColor: TEXTO, cellPadding: { top: 1.8, bottom: 1.8, left: 3, right: 3 } },
       headStyles: { fillColor: LARANJA, textColor: 255, fontStyle: 'bold' },
-      columnStyles: { 1: { textColor: SUAVE, fontSize: 8.5, cellWidth: 62 }, 2: { halign: 'right', fontStyle: 'bold', cellWidth: 26 } },
+      columnStyles: { 0: ordemPdv ? { fontSize: 9 } : {}, 1: { textColor: SUAVE, fontSize: 8.5, cellWidth: 62 }, 2: { halign: 'right', fontStyle: 'bold', cellWidth: 26 } },
       alternateRowStyles: { fillColor: [255, 246, 239] },
       didParseCell: (c) => {
         if (c.section === 'body' && c.cell.raw && c.cell.raw.zerado) c.cell.styles.textColor = VERMELHO;
