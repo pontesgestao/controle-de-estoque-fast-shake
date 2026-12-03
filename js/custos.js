@@ -35,7 +35,9 @@
   }
   const chave = (p) => p.categoria + '|' + p.produto;
 
-  // Mesma ordem de categorias do app de contagem.
+  const ordemNomes = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
+
+  // Mesma ordem de categorias do app de contagem; produtos em ordem alfabética.
   function agrupar(lista) {
     const ordem = window.CATEGORIAS.map((c) => c.nome);
     const grupos = {};
@@ -43,7 +45,7 @@
     return Object.keys(grupos).sort((a, b) => {
       const ia = ordem.indexOf(a), ib = ordem.indexOf(b);
       return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
-    }).map((g) => ({ nome: g, itens: grupos[g] }));
+    }).map((g) => ({ nome: g, itens: grupos[g].sort((x, y) => ordemNomes.compare(x.produto, y.produto)) }));
   }
 
   function telaEstado(html) {

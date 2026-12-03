@@ -22,9 +22,13 @@
       if (!cat) { cat = { nome: p.categoria, itens: [] }; lista.push(cat); }
       if (!cat.itens.some((it) => it.nome.toLowerCase() === p.produto.toLowerCase())) cat.itens.push({ nome: p.produto, medida: 'un' });
     });
+    // Produtos em ordem alfabética dentro de cada categoria (as categorias
+    // mantêm a ordem da lista). "numeric" põe "Copo 300" antes de "Copo 1000".
+    const ordem = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
     return lista.map((cat) => ({
       nome: cat.nome,
-      itens: cat.itens.map((item) => ({ ...item, id: cat.nome + '|' + item.nome })),
+      itens: cat.itens.map((item) => ({ ...item, id: cat.nome + '|' + item.nome }))
+        .sort((x, y) => ordem.compare(x.nome, y.nome)),
     }));
   }
   let produtosNovos = carregar(CHAVE_PRODUTOS_NOVOS) || [];
