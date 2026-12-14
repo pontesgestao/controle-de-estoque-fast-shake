@@ -152,7 +152,25 @@
       itens.forEach((i) => { porChave[(i.categoria + '|' + i.produto).toLowerCase()] = i; });
       const usados = new Set();
       const linhas = [];
-      window.ORDEM_PDV.forEach((secao) => {
+      // Cada categoria do app pertence ao grupo do PDV onde estão os produtos
+      // dela; os produtos sem código entram no fim desse grupo.
+      const grupoDaCategoria = {};
+      window.ORDEM_PDV.forEach((secao, si) => secao.itens.forEach((pdv) => pdv.produtos.forEach((k) => {
+        const cat = k.split('|')[0].toLowerCase();
+        const cont = grupoDaCategoria[cat] = grupoDaCategoria[cat] || {};
+        cont[si] = (cont[si] || 0) + 1;
+      })));
+      const grupoDe = (cat) => {
+        const cont = grupoDaCategoria[cat.toLowerCase()];
+        if (!cont) return -1;
+        return Number(Object.keys(cont).sort((a, b) => cont[b] - cont[a])[0]);
+      };
+      window.ORDEM_PDV.forEach((secao, si) => secao.itens.forEach((pdv) => pdv.produtos.forEach((k) => {
+        const i = porChave[k.toLowerCase()];
+        if (i) usados.add(i);
+      })));
+      const semCodigoNoGrupo = (si) => itens.filter((i) => !usados.has(i) && grupoDe(i.categoria) === si && i.situacao !== 'Não contada');
+      window.ORDEM_PDV.forEach((secao, si) => {
         linhas.push(faixa(secao.titulo));
         secao.itens.forEach((pdv) => {
           const nomePdv = limpar(`${pdv.codigo} · ${pdv.nome}`);
@@ -177,6 +195,10 @@
           linhas.push([nomePdv, { content: limpar(detalhe), zerado: zerado && partes.length === 1 },
             { content: `${numero(total)} un`, zerado }]);
         });
+        // Produtos do mesmo grupo que não têm código próprio no PDV.
+        const extras = semCodigoNoGrupo(si);
+        extras.forEach((i) => usados.add(i));
+        corpoPorCategoria(extras).filter((l) => l.length === 3).forEach((l) => linhas.push(l));
       });
       const resto = itens.filter((i) => !usados.has(i));
       if (resto.length) {
