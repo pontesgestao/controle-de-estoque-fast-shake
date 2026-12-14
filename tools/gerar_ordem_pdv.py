@@ -1,8 +1,13 @@
 """Gera js/ordem-pdv.js: a ordem em que o PDV lista os produtos em cada
 contagem e quais produtos do app de contagem formam cada código do PDV.
 
-Uso: python3 tools/gerar_ordem_pdv.py Contagem_11.xlsx Contagem_13.xlsx ...
+Uso: python3 tools/gerar_ordem_pdv.py [--produtos cardapio.xlsx] Contagem_11.xlsx Contagem_13.xlsx ...
 (planilhas de contagem exportadas do PDV, na ordem em que você dá entrada)
+
+O PDV corta os nomes em 24 letras na exportação da contagem. Para o PDF
+mostrar o nome inteiro, o gerador usa os nomes corrigidos do cardápio
+(cardapio/dados.js) e, se informada, a planilha completa de produtos
+do PDV (--produtos), a mesma usada para gerar o cardápio.
 
 O PDF da contagem usa esse arquivo para listar os produtos na mesma ordem
 do PDV, com o total de cada código já somado.
@@ -93,7 +98,29 @@ def mapa_cardapio():
     return m
 
 
+TAMANHO_POTE = {'Potes de 1 litro': '1 L', 'Potes de 1,5 litro': '1,5 L', 'Potes de 1,8 litro': '1,8 L', 'Potes de 2 litros': '2 L'}
+
+
+def nomes_completos(planilha_produtos):
+    """Código -> nome inteiro: primeiro o nome corrigido do cardápio, depois o da planilha de produtos."""
+    nomes = {}
+    if planilha_produtos:
+        ws = openpyxl.load_workbook(planilha_produtos, data_only=True).worksheets[0]
+        for nome, _preco, _grupo, codigo in ws.iter_rows(min_row=2, max_col=4, values_only=True):
+            if nome and codigo is not None:
+                nomes[str(codigo).strip()] = re.sub(r'\s+', ' ', str(nome)).strip()
+    texto = open('cardapio/dados.js', encoding='utf-8').read()
+    for i in json.loads(texto[texto.index('['):texto.rindex(']') + 1]):
+        tamanho = TAMANHO_POTE.get(i['categoria'])
+        nomes[i['codigo']] = f"{i['nome']} (pote {tamanho})" if tamanho else i['nome']
+    return nomes
+
+
 def main(planilhas):
+    produtos = None
+    if planilhas and planilhas[0] == '--produtos':
+        produtos, planilhas = planilhas[1], planilhas[2:]
+    completos = nomes_completos(produtos)
     mapa = dict(mapa_cardapio(), **MAPA)
     secoes, sem_mapa = [], []
     for caminho in planilhas:
@@ -106,7 +133,7 @@ def main(planilhas):
             m = re.match(r'\s*(\d+)\s*-\s*(.+)$', str(linha[0]))
             if not m:
                 continue
-            codigo, nome = m.group(1), m.group(2).strip()
+            codigo, nome = m.group(1), completos.get(m.group(1), m.group(2).strip())
             if codigo not in mapa:
                 sem_mapa.append(f'{codigo} - {nome}')
             itens.append({'codigo': codigo, 'nome': nome, 'produtos': mapa.get(codigo, [])})

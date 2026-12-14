@@ -37,7 +37,7 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "462",
-    "nome": "ALGEMIX SABORIZANTE NATA",
+    "nome": "ALGEMIX SABORIZANTE NATA MP",
     "produtos": [
      "Algemix|Nata"
     ]
@@ -287,17 +287,17 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "580",
-    "nome": "COBERTURA AÇAI COM LEITI",
+    "nome": "COBERTURA AÇAI COM LEITINHO MP",
     "produtos": []
    },
    {
     "codigo": "581",
-    "nome": "COBERTURA ALGODAO DOCE P",
+    "nome": "COBERTURA ALGODAO DOCE PATATI PATATA MP",
     "produtos": []
    },
    {
     "codigo": "582",
-    "nome": "COBERTURA AMENDOIM  MP",
+    "nome": "COBERTURA AMENDOIM MP",
     "produtos": [
      "Algemix Cobertura|Amendoim"
     ]
@@ -374,7 +374,7 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "593",
-    "nome": "COBERTURA CHICLETE PATAT",
+    "nome": "COBERTURA CHICLETE PATATI PATATA MP",
     "produtos": []
    },
    {
@@ -386,7 +386,7 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "595",
-    "nome": "COBERTURA CHOCOLATE BRAN",
+    "nome": "COBERTURA CHOCOLATE BRANCO MP",
     "produtos": [
      "Coberturas|Chocolate branco"
     ]
@@ -407,19 +407,19 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "598",
-    "nome": "COBERTURA FLORESTA NEGRA",
+    "nome": "COBERTURA FLORESTA NEGRA MP",
     "produtos": []
    },
    {
     "codigo": "599",
-    "nome": "COBERTURA FRUTAS TROPICA",
+    "nome": "COBERTURA FRUTAS TROPICAIS MP",
     "produtos": [
      "Algemix Cobertura|Frutas tropicais"
     ]
    },
    {
     "codigo": "600",
-    "nome": "COBERTURA FRUTAS VERMELH",
+    "nome": "COBERTURA FRUTAS VERMELHAS MP",
     "produtos": [
      "Coberturas|Frutas vermelhas"
     ]
@@ -447,7 +447,7 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "604",
-    "nome": "COBERTURA LEITE CONDENSA",
+    "nome": "COBERTURA LEITE CONDENSADO MP",
     "produtos": [
      "Coberturas|Leite condensado"
     ]
@@ -461,7 +461,7 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "606",
-    "nome": "COBERTURA LIMÃO GALECO M",
+    "nome": "COBERTURA LIMÃO GALECO MP",
     "produtos": []
    },
    {
@@ -522,7 +522,7 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "615",
-    "nome": "COBERTURA TUTTI FRUTTI M",
+    "nome": "COBERTURA TUTTI FRUTTI MP",
     "produtos": [
      "Coberturas|Tutti-frutti"
     ]
@@ -541,7 +541,7 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "619",
-    "nome": "VARIEGATO LEITINHO VABEN",
+    "nome": "VARIEGATO LEITINHO VABENE 4X4KG",
     "produtos": [
      "Acompanhamentos|Variegato leitinho"
     ]
@@ -553,301 +553,301 @@ window.ORDEM_PDV = [
   "itens": [
    {
     "codigo": "19",
-    "nome": "Sorvete Passas ao Rum Sá",
+    "nome": "Sávio Passas ao Rum (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Passas ao Rum"
     ]
    },
    {
     "codigo": "20",
-    "nome": "Sorvete Sávio Napolitano",
+    "nome": "Sávio Napolitano (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Napolitano"
     ]
    },
    {
     "codigo": "21",
-    "nome": "Sorvete Sabor Crocante S",
+    "nome": "Sávio Sabor Crocante (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Sabor Crocante"
     ]
    },
    {
     "codigo": "301",
-    "nome": "Sorvete Sávio Flocos Pot",
+    "nome": "Sávio Flocos (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Flocos"
     ]
    },
    {
     "codigo": "303",
-    "nome": "Sorvete Caramelo Crocant",
+    "nome": "Sávio Caramelo Crocante (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Caramelo Crocante"
     ]
    },
    {
     "codigo": "304",
-    "nome": "Sorvete Choco Maltine Sá",
+    "nome": "Sávio Choco Maltine (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Choco Maltine"
     ]
    },
    {
     "codigo": "305",
-    "nome": "Sorvete Floresta Negra S",
+    "nome": "Sávio Floresta Negra (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Floresta Negra"
     ]
    },
    {
     "codigo": "306",
-    "nome": "Sorvete Iogurte Grego  S",
+    "nome": "Sávio Iogurte Grego (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Iogurte Grego"
     ]
    },
    {
     "codigo": "307",
-    "nome": "Sorvete Leitinho Trufado",
+    "nome": "Sávio Leitinho Trufado (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Sávio Leitinho Trufado"
     ]
    },
    {
     "codigo": "573",
-    "nome": "SORVETE YOYO BAUNILHA",
+    "nome": "Yoyo Baunilha (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Yoyo Baunilha"
     ]
    },
    {
     "codigo": "574",
-    "nome": "SORVETE YOYO BOMBOM",
+    "nome": "Yoyo Bombom (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Yoyo Bombom"
     ]
    },
    {
     "codigo": "575",
-    "nome": "SORVETE YOYO COCO COM AB",
+    "nome": "Yoyo Coco com Abacaxi (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Yoyo Coco com Abacaxi"
     ]
    },
    {
     "codigo": "576",
-    "nome": "SORVETE YOYO NAPOLITANO",
+    "nome": "Yoyo Napolitano (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Yoyo Napolitano"
     ]
    },
    {
     "codigo": "577",
-    "nome": "SORVETE YOYO FLOCOS",
+    "nome": "Yoyo Flocos (pote 1,5 L)",
     "produtos": [
      "Potes de 1,5 litro|Yoyo Flocos"
     ]
    },
    {
     "codigo": "1",
-    "nome": "Sorvete Skioba Chocotell",
+    "nome": "Skioba Chocotella (pote 1,8 L)",
     "produtos": [
      "Potes de 1,8 litro|Skioba Chocotella"
     ]
    },
    {
     "codigo": "2",
-    "nome": "Sorvete Skioba Maracujá",
+    "nome": "Skioba Maracujá (pote 1,8 L)",
     "produtos": [
      "Potes de 1,8 litro|Skioba Maracujá"
     ]
    },
    {
     "codigo": "3",
-    "nome": "Sorvete Skioba Trufadinh",
+    "nome": "Skioba Trufadinho (pote 1,8 L)",
     "produtos": [
      "Potes de 1,8 litro|Skioba Trufadinho"
     ]
    },
    {
     "codigo": "4",
-    "nome": "Sorvete Skioba Favo de M",
+    "nome": "Skioba Favo de Mel (pote 1,8 L)",
     "produtos": [
      "Potes de 1,8 litro|Skioba Favo de Mel"
     ]
    },
    {
     "codigo": "5",
-    "nome": "Sorvete Skioba Tentação",
+    "nome": "Skioba Tentação (pote 1,8 L)",
     "produtos": [
      "Potes de 1,8 litro|Skioba Tentação"
     ]
    },
    {
     "codigo": "6",
-    "nome": "Sorvete Skioba Pistache",
+    "nome": "Skioba Pistache (pote 1,8 L)",
     "produtos": [
      "Potes de 1,8 litro|Skioba Pistache"
     ]
    },
    {
     "codigo": "7",
-    "nome": "Sorvete Skioba Torta de",
+    "nome": "Skioba Torta de Limão (pote 1,8 L)",
     "produtos": [
      "Potes de 1,8 litro|Skioba Torta de Limão"
     ]
    },
    {
     "codigo": "224",
-    "nome": "Sorvete Skioba 2 amores",
+    "nome": "Skioba 2 Amores (pote 1,8 L)",
     "produtos": [
      "Potes de 1,8 litro|Skioba 2 Amores"
     ]
    },
    {
     "codigo": "8",
-    "nome": "Sorvete Casadinho Sávio",
+    "nome": "Sávio Casadinho (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Sávio Casadinho"
     ]
    },
    {
     "codigo": "9",
-    "nome": "Sorvete Sávio Creme Pote",
+    "nome": "Sávio Creme (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Sávio Creme"
     ]
    },
    {
     "codigo": "10",
-    "nome": "Sorvete Sávio Morango e",
+    "nome": "Sávio Morango e Leite (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Sávio Morango e Leite"
     ]
    },
    {
     "codigo": "11",
-    "nome": "Sorvete Sávio Coco e Aba",
+    "nome": "Sávio Coco e Abacaxi ao Leite (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Sávio Coco e Abacaxi ao Leite"
     ]
    },
    {
     "codigo": "12",
-    "nome": "Sorvete Skioba Flocos Po",
+    "nome": "Skioba Flocos (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Flocos"
     ]
    },
    {
     "codigo": "13",
-    "nome": "Sorvete Skioba Três Leit",
+    "nome": "Skioba Três Leites (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Três Leites"
     ]
    },
    {
     "codigo": "14",
-    "nome": "Sorvete Skioba Três Choc",
+    "nome": "Skioba Três Chocolates (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Três Chocolates"
     ]
    },
    {
     "codigo": "15",
-    "nome": "Sorvete Skioba Brigadeir",
+    "nome": "Skioba Brigadeiro (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Brigadeiro"
     ]
    },
    {
     "codigo": "16",
-    "nome": "Sorvete Skioba Napolitan",
+    "nome": "Skioba Napolitano (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Napolitano"
     ]
    },
    {
     "codigo": "17",
-    "nome": "Sorvete Skioba Creme Pot",
+    "nome": "Skioba Creme (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Creme"
     ]
    },
    {
     "codigo": "18",
-    "nome": "Sorvete Napolitano Floco",
+    "nome": "Sávio Napolitano com Flocos (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Sávio Napolitano com Flocos"
     ]
    },
    {
     "codigo": "302",
-    "nome": "Sorvete Brigadeiro Sávio",
+    "nome": "Sávio Brigadeiro (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Sávio Brigadeiro"
     ]
    },
    {
     "codigo": "308",
-    "nome": "Sorvete Skioba Abacaxi C",
+    "nome": "Skioba Abacaxi com Coco (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Abacaxi com Coco"
     ]
    },
    {
     "codigo": "309",
-    "nome": "Sorvete Skioba Morang, L",
+    "nome": "Skioba Morango com Leite Condensado (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Morango com Leite Condensado"
     ]
    },
    {
     "codigo": "310",
-    "nome": "Sorvete Skioba Napolitan",
+    "nome": "Skioba Napolitano Especial (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Napolitano Especial"
     ]
    },
    {
     "codigo": "311",
-    "nome": "Sorvete Skioba Passo e R",
+    "nome": "Skioba Passas ao Rum (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Passas ao Rum"
     ]
    },
    {
     "codigo": "312",
-    "nome": "Sorvete Skioba Torta Ale",
+    "nome": "Skioba Torta Alemã (pote 2 L)",
     "produtos": [
      "Potes de 2 litros|Skioba Torta Alemã"
     ]
    },
    {
     "codigo": "52",
-    "nome": "Sorvete 1 Litro",
+    "nome": "Sorvete 1 litro (sabor a combinar) (pote 1 L)",
     "produtos": [
      "Potes de 1 litro|Sorvete 1 litro"
     ]
    },
    {
     "codigo": "22",
-    "nome": "Sorvete Skioba Grego Fru",
+    "nome": "Skioba Grego Frutas Vermelhas (pote 1 L)",
     "produtos": [
      "Potes de 1 litro|Skioba Grego Frutas Vermelhas"
     ]
    },
    {
     "codigo": "23",
-    "nome": "Sorvete Skioba Grego Fru",
+    "nome": "Skioba Grego Frutas Amarelas (pote 1 L)",
     "produtos": [
      "Potes de 1 litro|Skioba Grego Frutas Amarelas"
     ]
    },
    {
     "codigo": "24",
-    "nome": "Sorvete Skioba Grego Flo",
+    "nome": "Skioba Grego Flocos (pote 1 L)",
     "produtos": [
      "Potes de 1 litro|Skioba Grego Flocos"
     ]
@@ -864,70 +864,70 @@ window.ORDEM_PDV = [
   "itens": [
    {
     "codigo": "374",
-    "nome": "TIC TAC LARANJA",
+    "nome": "Tic Tac Laranja",
     "produtos": [
      "Balcão|Tic Tac laranja"
     ]
    },
    {
     "codigo": "375",
-    "nome": "TIC TAC CITRUS",
+    "nome": "Tic Tac Citrus",
     "produtos": [
      "Balcão|Tic Tac citrus"
     ]
    },
    {
     "codigo": "376",
-    "nome": "TIC TAC MENTA",
+    "nome": "Tic Tac Menta",
     "produtos": [
      "Balcão|Tic Tac menta"
     ]
    },
    {
     "codigo": "382",
-    "nome": "TRIDENT MENTA",
+    "nome": "Trident Menta",
     "produtos": [
      "Balcão|Trident menta"
     ]
    },
    {
     "codigo": "383",
-    "nome": "TRIDENT MELANCIA",
+    "nome": "Trident Melancia",
     "produtos": [
      "Balcão|Trident melancia"
     ]
    },
    {
     "codigo": "384",
-    "nome": "TRIDENT MORANGO",
+    "nome": "Trident Morango",
     "produtos": [
      "Balcão|Trident morango"
     ]
    },
    {
     "codigo": "385",
-    "nome": "HALLS MORANGO",
+    "nome": "Halls Morango",
     "produtos": [
      "Balcão|Halls morango"
     ]
    },
    {
     "codigo": "386",
-    "nome": "HALLS CEREJA",
+    "nome": "Halls Cereja",
     "produtos": [
      "Balcão|Halls cereja"
     ]
    },
    {
     "codigo": "387",
-    "nome": "HALLS MENTA",
+    "nome": "Halls Menta",
     "produtos": [
      "Balcão|Halls menta"
     ]
    },
    {
     "codigo": "388",
-    "nome": "HALLS BLACK",
+    "nome": "Halls Black",
     "produtos": [
      "Balcão|Halls preto"
     ]
@@ -939,118 +939,118 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "392",
-    "nome": "CHEETOS azul",
+    "nome": "Cheetos (azul)",
     "produtos": []
    },
    {
     "codigo": "393",
-    "nome": "DORITOS",
+    "nome": "Doritos",
     "produtos": [
      "Salgadinhos|Doritos"
     ]
    },
    {
     "codigo": "394",
-    "nome": "FANDANGOS PRESUNTO",
+    "nome": "Fandangos Presunto",
     "produtos": [
      "Salgadinhos|Fandangos presunto"
     ]
    },
    {
     "codigo": "395",
-    "nome": "FANDANGOS QUEIJO",
+    "nome": "Fandangos Queijo",
     "produtos": [
      "Salgadinhos|Fandangos queijo"
     ]
    },
    {
     "codigo": "396",
-    "nome": "RUFFLES",
+    "nome": "Ruffles",
     "produtos": [
      "Salgadinhos|Ruffles"
     ]
    },
    {
     "codigo": "397",
-    "nome": "CHEETOS LARANJA",
+    "nome": "Cheetos (laranja)",
     "produtos": []
    },
    {
     "codigo": "402",
-    "nome": "COBERTURA MORANGO MINI",
+    "nome": "Cobertura Morango (mini)",
     "produtos": [
      "Coberturas Mini|Morango"
     ]
    },
    {
     "codigo": "403",
-    "nome": "COBERTURA CARAMELO MINI",
+    "nome": "Cobertura Caramelo (mini)",
     "produtos": [
      "Coberturas Mini|Caramelo"
     ]
    },
    {
     "codigo": "404",
-    "nome": "COBERTURA CHOCOLATE MINI",
+    "nome": "Cobertura Chocolate (mini)",
     "produtos": [
      "Coberturas Mini|Chocolate"
     ]
    },
    {
     "codigo": "405",
-    "nome": "COBERTURA ALODÃO DOCE",
+    "nome": "Cobertura Algodão Doce (mini)",
     "produtos": [
      "Coberturas Mini|Blue Ice"
     ]
    },
    {
     "codigo": "406",
-    "nome": "COBERTURA CHICLETE",
+    "nome": "Cobertura Chiclete (mini)",
     "produtos": [
      "Coberturas Mini|Tutti-frutti"
     ]
    },
    {
     "codigo": "443",
-    "nome": "MENTOS VERDE",
+    "nome": "Mentos Verde",
     "produtos": [
      "Balcão|Mentos menta"
     ]
    },
    {
     "codigo": "444",
-    "nome": "MENTOS MORANGO",
+    "nome": "Mentos Morango",
     "produtos": [
      "Balcão|Mentos morango"
     ]
    },
    {
     "codigo": "445",
-    "nome": "TRIDENT TUTTI FRUTTI",
+    "nome": "Trident Tutti-frutti",
     "produtos": [
      "Balcão|Trident tutti-frutti"
     ]
    },
    {
     "codigo": "446",
-    "nome": "TRIDENT HORTELA",
+    "nome": "Trident Hortelã",
     "produtos": [
      "Balcão|Trident hortelã"
     ]
    },
    {
     "codigo": "447",
-    "nome": "PACOTE DE CASQUINHA",
+    "nome": "Pacote de Casquinha",
     "produtos": []
    },
    {
     "codigo": "448",
-    "nome": "PACOTE DE CASCÃO",
+    "nome": "Pacote de Cascão",
     "produtos": []
    },
    {
     "codigo": "449",
-    "nome": "DOCE DE LEITINHO",
+    "nome": "Doce de Leitinho",
     "produtos": [
      "Balcão|Docinho de leite Ninho"
     ]
@@ -1072,21 +1072,21 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "514",
-    "nome": "TIC TAC MENTA FORTE",
+    "nome": "Tic Tac Menta Forte",
     "produtos": [
      "Balcão|Tic Tac menta forte"
     ]
    },
    {
     "codigo": "515",
-    "nome": "TIC TAC MORANGO CEREJA",
+    "nome": "Tic Tac Morango Cereja",
     "produtos": [
      "Balcão|Tic Tac morango cereja"
     ]
    },
    {
     "codigo": "516",
-    "nome": "COBERTURA LEITE CONDENSA",
+    "nome": "Cobertura Leite Condensado (mini)",
     "produtos": [
      "Coberturas Mini|Leite condensado"
     ]
@@ -1196,14 +1196,14 @@ window.ORDEM_PDV = [
    },
    {
     "codigo": "555",
-    "nome": "HEINEKEN LATA",
+    "nome": "Heineken lata",
     "produtos": [
      "Bebidas|Heineken lata"
     ]
    },
    {
     "codigo": "564",
-    "nome": "MONSTER ZERO",
+    "nome": "Monster Zero",
     "produtos": [
      "Bebidas|Energético zero"
     ]
